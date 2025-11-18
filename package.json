@@ -1,0 +1,49 @@
+{
+  "name": "linux-permissions-game",
+  "version": "2.0.0",
+  "description": "An interactive educational game for learning Linux file permissions with security-first design",
+  "main": "dist/index.html",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:security": "npm run test:xss && npm run test:injection",
+    "test:xss": "vitest run --grep 'XSS'",
+    "test:injection": "vitest run --grep 'injection|malicious'",
+    "lint": "eslint src/**/*.js",
+    "lint:fix": "eslint src/**/*.js --fix",
+    "validate:config": "node scripts/validate-config.js",
+    "docker:build": "docker build -t linux-permissions-game .",
+    "docker:run": "docker run -p 8080:80 linux-permissions-game",
+    "security:audit": "npm audit --production",
+    "security:check": "npm run security:audit && npm run test:security"
+  },
+  "keywords": [
+    "linux",
+    "permissions",
+    "education",
+    "game",
+    "security",
+    "tutorial"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@vitest/coverage-v8": "^1.0.4",
+    "eslint": "^8.56.0",
+    "happy-dom": "^12.10.3",
+    "vite": "^5.0.11",
+    "vitest": "^1.0.4"
+  },
+  "dependencies": {
+    "canvas-confetti": "^1.9.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
