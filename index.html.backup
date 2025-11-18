@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<script>
+  (function() {
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+      document.documentElement.classList.add('dark-mode');
+    } else {
+      document.documentElement.classList.remove('dark-mode');
+    }
+  })();
+</script>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Cute Linux Permissions Tutor 🐧✨</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <button id="theme-toggle" title="Toggle Dark/Light Mode">
+        </button>
+
+    <div id="game-container">
+        <h1>Linux Permissions Fun! <span class="penguin"></span></h1>
+
+        <div id="phase-0" class="phase-section">
+            <p>Hello friend! <span class="wave">👋</span> Let's learn the secrets of Linux permissions together! It's easier than you think!</p>
+            <button id="goto-phase-1-btn" class="action-btn">Let's Go! <span class="rocket"></span></button>
+        </div>
+
+        <div id="phase-1" class="phase-section hidden">
+            <h2>Part 1: Magic Numbers! <span class="sparkles"></span></h2>
+            <div class="explanation-section">
+                <p>Linux uses little codes to protect files. The main ones are:</p>
+                <ul>
+                    <li><code>r</code> = <strong>Read</strong> (like opening a book 📖)</li>
+                    <li><code>w</code> = <strong>Write</strong> (like using a pencil ✏️)</li>
+                    <li><code>x</code> = <strong>Execute</strong> (like pressing a play button ▶️)</li>
+                </ul>
+                <p>Each has a secret number value: <code>r=4</code>, <code>w=2</code>, <code>x=1</code>. If a permission is missing (<code>-</code>), its value is <strong>0</strong>.</p>
+                <p>We <strong>add these numbers up</strong> for any group of three! <br>
+                   Example: <code>rw-</code> = <code>r(4)</code> + <code>w(2)</code> + <code>-(0)</code> = <strong>6</strong>.<br>
+                   Example: <code>r-x</code> = <code>r(4)</code> + <code>-(0)</code> + <code>x(1)</code> = <strong>5</strong>.
+                </p>
+            </div>
+            <button id="goto-phase-2-btn" class="action-btn">Show me all combos! <span class="book"></span></button>
+        </div>
+
+        <div id="phase-2" class="phase-section hidden">
+             <h2>The Permission Cheat Sheet! <span class="book"></span></h2>
+             <div id="cheat-sheet-section">
+                 <p>Here are all the possible combinations for one set of <code>rwx</code> permissions and their magic numbers:</p>
+                 <ul>
+                     <li><code>---</code> (0+0+0) = <strong>0</strong> (No permissions)</li>
+                     <li><code>--x</code> (0+0+1) = <strong>1</strong> (Execute only)</li>
+                     <li><code>-w-</code> (0+2+0) = <strong>2</strong> (Write only)</li>
+                     <li><code>-wx</code> (0+2+1) = <strong>3</strong> (Write & Execute)</li>
+                     <li><code>r--</code> (4+0+0) = <strong>4</strong> (Read only)</li>
+                     <li><code>r-x</code> (4+0+1) = <strong>5</strong> (Read & Execute)</li>
+                     <li><code>rw-</code> (4+2+0) = <strong>6</strong> (Read & Write)</li>
+                     <li><code>rwx</code> (4+2+1) = <strong>7</strong> (Read, Write & Execute - Full!)</li>
+                 </ul>
+                 <p>Remember these values (0-7)! <span class="brain"></span></p>
+             </div>
+             <button id="goto-phase-3-btn" class="action-btn">Who are permissions FOR? <span class="users">👤</span></button>
+        </div>
+
+        <div id="phase-3" class="phase-section hidden">
+             <h2>Part 2: Meet the Crew! <span class="users">🧑‍🤝‍🧑🌍</span></h2>
+             <div class="explanation-section">
+                 <p>Great! <span class="clap"></span> So, who actually gets these permissions? There are three main categories:</p>
+                 <ul>
+                     <li><strong class="ugo-user highlight-user">User (Owner)</strong>: This is YOU, the person who owns the file! Think of it like <strong class="ugo-user">your personal diary 📓</strong>. You usually have the most control. The first set of <code>rwx</code> permissions is for the User.</li>
+                     <li><strong class="ugo-group highlight-group">Group</strong>: This is like <strong class="ugo-group">your team or club 🤝</strong>. Files can belong to a group, and anyone in that group gets these specific permissions. Useful for sharing with teammates! The second set of <code>rwx</code> is for the Group.</li>
+                     <li><strong class="ugo-other highlight-other">Other</strong>: This is <strong class="ugo-other">everyone else 🌍</strong> on the system who isn't the User and isn't in the Group. Think of it like a <strong class="ugo-other">public notice board 📌</strong>. The third set of <code>rwx</code> is for Others.</li>
+                 </ul>
+                 <p>So, a full permission string shows permissions for all three, in this specific order: <strong class="ugo-user">User</strong> - <strong class="ugo-group">Group</strong> - <strong class="ugo-other">Other</strong>.</p>
+                 <p class="perm-example">Example: <code><span class="p-user">rwx</span><span class="p-group">r-x</span><span class="p-other">r--</span></code></p>
+                 <ul>
+                      <li><span class="ugo-user">User</span> permissions are <code>rwx</code>.</li>
+                      <li><span class="ugo-group">Group</span> permissions are <code>r-x</code>.</li>
+                      <li><span class="ugo-other">Other</span> permissions are <code>r--</code>.</li>
+                 </ul>
+             </div>
+             <button id="goto-phase-4-btn" class="action-btn">How do we combine them? <span class="brain"></span></button>
+        </div>
+
+        <div id="phase-4" class="phase-section hidden">
+             <h2>Part 3: Building the Code! <span class="tools">🛠️</span></h2>
+             <div class="explanation-section">
+                  <p>Almost there! We just take the magic number (0-7 from the Cheat Sheet) for each member of the crew and line them up!</p>
+                  <p>Remember the order: <strong class="ugo-user">User</strong>, then <strong class="ugo-group">Group</strong>, then <strong class="ugo-other">Other</strong>.</p>
+                  <p>Let's use our example: <code class="perm-example"><span class="p-user">rwx</span><span class="p-group">r-x</span><span class="p-other">r--</span></code></p>
+                  <ul>
+                       <li><strong class="ugo-user highlight-user">User (<code>rwx</code>)</strong> = 4+2+1 = <strong class="ugo-user">7</strong></li>
+                       <li><strong class="ugo-group highlight-group">Group (<code>r-x</code>)</strong> = 4+0+1 = <strong class="ugo-group">5</strong></li>
+                       <li><strong class="ugo-other highlight-other">Other (<code>r--</code>)</strong> = 4+0+0 = <strong class="ugo-other">4</strong></li>
+                  </ul>
+                  <p>Line them up: <strong class="ugo-user">7</strong><strong class="ugo-group">5</strong><strong class="ugo-other">4</strong>. So the full Octal code is <strong><code>754</code></strong>!</p>
+                  <p>Another one: <code class="perm-example"><span class="p-user">rw-</span><span class="p-group">r--</span><span class="p-other">---</span></code></p>
+                   <ul>
+                       <li><strong class="ugo-user highlight-user">User (<code>rw-</code>)</strong> = 4+2+0 = <strong class="ugo-user">6</strong></li>
+                       <li><strong class="ugo-group highlight-group">Group (<code>r--</code>)</strong> = 4+0+0 = <strong class="ugo-group">4</strong></li>
+                       <li><strong class="ugo-other highlight-other">Other (<code>---</code>)</strong> = 0+0+0 = <strong class="ugo-other">0</strong></li>
+                  </ul>
+                   <p>Line them up: <strong class="ugo-user">6</strong><strong class="ugo-group">4</strong><strong class="ugo-other">0</strong>. The code is <strong><code>640</code></strong>!</p>
+                  <p>Let's practice finding the value for just one group again, keeping the colors in mind!</p>
+             </div>
+             <button id="start-phase5-quiz-btn" class="action-btn">Practice One Group! <span class="target">🎯</span></button>
+         </div>
+
+        <div id="phase-5" class="phase-section hidden">
+             <h2>Practice Round! <span class="target">🎯</span></h2>
+             <div id="phase5-quiz">
+                  <p class="quiz-target-group">What's the number for the <strong id="phase5-target-group" class="user-color">User</strong> group in:</p>
+                  <div id="phase5-question" class="permission-string-display">rwx rwx rwx</div>
+                  <div id="phase5-options" class="options-grid"></div>
+                  <div id="phase5-feedback" class="feedback"></div>
+                  <p>Round: <span id="phase5-round">1</span> / 5</p>
+             </div>
+             </div>
+
+        <div id="phase-6" class="phase-section hidden">
+             <h2>Part 4: The Grand Finale! <span class="rocket"></span></h2>
+             <div class="explanation-section">
+                 <p>You've mastered all the pieces! <span class="party"></span></p>
+                 <p>Remember:</p>
+                 <ol>
+                     <li>Look at the 9 characters: <code class="perm-example"><span class="p-user">XXX</span><span class="p-group">XXX</span><span class="p-other">XXX</span></code></li>
+                     <li>Calculate the number (0-7) for the <strong class="ugo-user">User</strong> part.</li>
+                     <li>Calculate the number (0-7) for the <strong class="ugo-group">Group</strong> part.</li>
+                     <li>Calculate the number (0-7) for the <strong class="ugo-other">Other</strong> part.</li>
+                     <li>Combine the three numbers to get the final Octal code!</li>
+                 </ol>
+                 <p>Now for the timed challenge: Match the full permission string to its 3-digit code! Show off your skills! <span class="star">🌟</span></p>
+            </div>
+             <button id="start-phase7-quiz-btn" class="action-btn">Start Timed Quiz! <span class="timer-icon">⏱️</span></button>
+        </div>
+
+        <div id="phase-7" class="phase-section hidden">
+             <h2>Timed Challenge! <span class="timer-icon">⏱️</span></h2>
+             <div id="phase7-quiz">
+                 <p>Quick! What's the 3-digit Octal code?</p>
+                 <div id="phase7-question" class="permission-string-display">rwx rwx rwx</div>
+                 <div id="phase7-options" class="options-grid"></div>
+                 <div id="phase7-feedback" class="feedback"></div>
+                 <div id="stats">
+                    <div>Score: <span id="score">0</span></div>
+                    <div>Streak: <span id="streak">0</span></div>
+                    <div>Time: <span id="timer">60</span>s</div>
+                    <div>High Score: <span id="high-score">0</span></div>
+                </div>
+                 <button id="restart-phase7-btn" class="action-btn hidden">Play Again? <span class="refresh">🔄</span></button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- DOM Elements ---
+        const docElement = document.documentElement;
+        const themeToggle = document.getElementById('theme-toggle');
+        const gameContainer = document.getElementById('game-container');
+        // Dynamically wrap emojis for potential styling
+        gameContainer.querySelectorAll('h1, h2, button, p, li, span').forEach(el => {
+             // Avoid re-wrapping if already wrapped
+             if (!el.querySelector('.emoji')) {
+                 el.innerHTML = el.innerHTML
+                    .replace(/🐧/g, '<span class="emoji">🐧</span>')
+                    .replace(/✨/g, '<span class="emoji">✨</span>')
+                    .replace(/👋/g, '<span class="emoji">👋</span>')
+                    .replace(/🚀/g, '<span class="emoji">🚀</span>')
+                    .replace(/📖/g, '<span class="emoji">📖</span>')
+                    .replace(/✏️/g, '<span class="emoji">✏️</span>')
+                    .replace(/▶️/g, '<span class="emoji">▶️</span>')
+                    .replace(/📜/g, '<span class="emoji">📜</span>')
+                    .replace(/🧠/g, '<span class="emoji">🧠</span>')
+                    .replace(/👏/g, '<span class="emoji">👏</span>')
+                    .replace(/🧑‍🤝‍🧑🌍/g, '<span class="emoji">🧑‍🤝‍🧑🌍</span>')
+                    .replace(/👤/g, '<span class="emoji">👤</span>')
+                    .replace(/🤝/g, '<span class="emoji">🤝</span>')
+                    .replace(/🌍/g, '<span class="emoji">🌍</span>')
+                    .replace(/📓/g, '<span class="emoji">📓</span>')
+                    .replace(/📌/g, '<span class="emoji">📌</span>')
+                    .replace(/🛠️/g, '<span class="emoji">🛠️</span>')
+                    .replace(/🎯/g, '<span class="emoji">🎯</span>')
+                    .replace(/🎉/g, '<span class="emoji">🎉</span>')
+                    .replace(/🌟/g, '<span class="emoji">🌟</span>')
+                    .replace(/🤔/g, '<span class="emoji">🤔</span>')
+                    .replace(/⏱️/g, '<span class="emoji">⏱️</span>')
+                    .replace(/🔄/g, '<span class="emoji">🔄</span>')
+                    .replace(/🏆/g, '<span class="emoji">🏆</span>');
+             }
+        });
+
+
+        // Get all phase sections (Indices 0 to 7)
+        const phaseSections = Array.from({ length: 8 }, (_, i) => document.getElementById(`phase-${i}`));
+
+        // Indices for elements correspond to the phase they appear in
+        const phaseQuizzes = [ null, null, null, null, null, document.getElementById('phase5-quiz'), null, document.getElementById('phase7-quiz') ];
+        const feedbackElements = [ null, null, null, null, null, document.getElementById('phase5-feedback'), null, document.getElementById('phase7-feedback') ];
+        const optionContainers = [ null, null, null, null, null, document.getElementById('phase5-options'), null, document.getElementById('phase7-options') ];
+        const questionElements = [ null, null, null, null, null, document.getElementById('phase5-question'), null, document.getElementById('phase7-question') ];
+        const roundCounters = [ null, null, null, null, null, document.getElementById('phase5-round'), null, null ];
+
+        // Phase 7 (Final Quiz) specific elements
+        const scoreElement = document.getElementById('score');
+        const streakElement = document.getElementById('streak');
+        const timerElement = document.getElementById('timer');
+        const highScoreElement = document.getElementById('high-score');
+        const restartPhase7Btn = document.getElementById('restart-phase7-btn');
+
+        // --- Game State ---
+        let currentPhase = 0;
+        let phaseRound = 0; // Used for Phase 5 quiz
+        const maxRoundsPerPhase = 5;
+        let currentQuestionData = {};
+        let score = 0; // For final quiz
+        let streak = 0; // For final quiz
+        let timerInterval = null;
+        let timeLeft = 60;
+        let highScore = localStorage.getItem('linuxPermsHighScoreCute3') || 0; // Use a unique key
+        let audioCtx = null; // Audio Context for sounds
+        let isAudioInitialized = false; // Track if user has interacted for audio
+
+        // --- Sound Generation (Web Audio API) ---
+        function initAudio() {
+            if (isAudioInitialized || audioCtx) return;
+            try {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const buffer = audioCtx.createBuffer(1, 1, 22050);
+                const source = audioCtx.createBufferSource();
+                source.buffer = buffer;
+                source.connect(audioCtx.destination);
+                source.start(0);
+                isAudioInitialized = true;
+                console.log("AudioContext Initialized");
+            } catch (e) {
+                console.error("Web Audio API is not supported or could not be initialized:", e);
+                isAudioInitialized = true; // Prevent further attempts
+            }
+        }
+
+        function playNote(frequency, startTime, duration, vol = 0.3, type = 'sine') {
+             if (!audioCtx || audioCtx.state !== 'running') return;
+             try {
+                 const oscillator = audioCtx.createOscillator();
+                 const gainNode = audioCtx.createGain();
+
+                 oscillator.type = type;
+                 oscillator.frequency.setValueAtTime(frequency, startTime);
+
+                 gainNode.gain.setValueAtTime(0, startTime);
+                 gainNode.gain.linearRampToValueAtTime(vol, startTime + 0.01); // Quick attack
+                 gainNode.gain.setValueAtTime(vol, startTime + duration * 0.7); // Sustain briefly
+                 gainNode.gain.linearRampToValueAtTime(0, startTime + duration); // Linear release
+
+                 oscillator.connect(gainNode);
+                 gainNode.connect(audioCtx.destination);
+
+                 oscillator.start(startTime);
+                 oscillator.stop(startTime + duration);
+            } catch (e) {
+                 console.error("Error playing note:", e);
+            }
+        }
+
+         // Function to play sequences of notes
+        function playSequence(notes) {
+             if (!audioCtx || !isAudioInitialized || audioCtx.state !== 'running') return;
+             let currentTime = audioCtx.currentTime;
+             notes.forEach(note => {
+                 // note format: [frequency, delayBeforeStart, duration, volume?, type?]
+                 const freq = note[0];
+                 const delay = note[1];
+                 const dur = note[2];
+                 const vol = note[3] || 0.3;
+                 const type = note[4] || 'triangle'; // Use triangle for cuter default
+                 playNote(freq, currentTime + delay, dur, vol, type);
+             });
+        }
+
+        // Define Note Frequencies (Example: C Major Scale)
+        const Notes = {
+            C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+            C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, B5: 987.77,
+            C6: 1046.50
+        };
+
+        // Sound sequences for game end
+        const endMusicNormal = [
+            // [Frequency, Delay, Duration, Volume, Type]
+            [Notes.G4, 0.0, 0.2, 0.3],
+            [Notes.E4, 0.2, 0.2, 0.3],
+            [Notes.C4, 0.4, 0.3, 0.3] // End on root note
+        ];
+
+        const endMusicHighScore = [
+            // Faster, higher, more notes
+            [Notes.C5, 0.0, 0.15, 0.4, 'sine'],
+            [Notes.E5, 0.15, 0.15, 0.4, 'sine'],
+            [Notes.G5, 0.3, 0.15, 0.4, 'sine'],
+            [Notes.C6, 0.45, 0.25, 0.5, 'triangle'], // Highlight top note
+            // Optional flourish
+            [Notes.G5, 0.7, 0.1, 0.3, 'sine'],
+            [Notes.E5, 0.8, 0.1, 0.3, 'sine'],
+            [Notes.C5, 0.9, 0.15, 0.3, 'sine'],
+        ];
+
+
+        function playSound(type) { // Basic sounds (correct/incorrect/click)
+            if (!audioCtx || !isAudioInitialized || audioCtx.state !== 'running') return;
+            let freq = 440, duration = 0.1, vol = 0.2, oscType = 'sine';
+
+             switch (type) {
+                case 'correct':
+                    freq = 660; duration = 0.15; vol = 0.3; oscType = 'triangle';
+                    break;
+                case 'incorrect':
+                    freq = 220; duration = 0.25; vol = 0.2; oscType = 'square';
+                    break;
+                case 'click': default:
+                    freq = 440; duration = 0.08; vol = 0.15; oscType = 'sine';
+                    break;
+            }
+            // Use playNote for consistency, starting immediately (delay 0)
+            playNote(freq, audioCtx.currentTime, duration, vol, oscType);
+
+             // Keep nextPhase sound separate as it was more complex
+            if (type === 'nextPhase') {
+                 playNote(880, audioCtx.currentTime, 0.1, 0.35, 'sine'); // A5
+                 setTimeout(() => {
+                      playNote(1046.5, audioCtx.currentTime, 0.1, 0.3, 'sine'); // C6
+                 }, 80);
+            }
+        }
+
+        // Add a global click listener to initialize audio on first click anywhere
+         document.body.addEventListener('click', initAudio, { once: true });
+
+
+        // --- Utility Functions ---
+        function showPhase(phaseNum) {
+            // Play sound only when *advancing* to a significant new phase
+             if (phaseNum > 0 && phaseNum !== currentPhase && ![2, 4, 6].includes(phaseNum)) { // Avoid sound for cheat sheet/explanations after quizzes
+                playSound('nextPhase');
+             }
+            phaseSections.forEach((section, index) => {
+                if(section) section.classList.toggle('hidden', index !== phaseNum);
+            });
+            currentPhase = phaseNum;
+            if(gameContainer) gameContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        // ... (octalPartToSymbolic, symbolicPartToOctal, generatePermissions, generateOptions - unchanged) ...
+        function octalPartToSymbolic(digit) { /* ... same ... */
+            let part = ''; part += (digit & 4) ? 'r' : '-'; part += (digit & 2) ? 'w' : '-'; part += (digit & 1) ? 'x' : '-'; return part;
+        }
+        function symbolicPartToOctal(symbolicPart) { /* ... same ... */
+            let value = 0; if (!symbolicPart || symbolicPart.length !== 3) return 0; if (symbolicPart[0] === 'r') value += 4; if (symbolicPart[1] === 'w') value += 2; if (symbolicPart[2] === 'x') value += 1; return value;
+        }
+        function generatePermissions() { /* ... same ... */
+            const parts = [ Math.floor(Math.random() * 8), Math.floor(Math.random() * 8), Math.floor(Math.random() * 8) ];
+            const symbolic = parts.map(octalPartToSymbolic).join(''); const octal = parts.join(''); return { symbolic, octal, parts };
+        }
+        function generateOptions(correctAnswer, numOptions, maxVal) { /* ... same padding logic ... */
+             const options = new Set([correctAnswer.toString()]);
+             let attempts = 0; while (options.size < numOptions && attempts < 100) {
+                 const randomOption = Math.floor(Math.random() * (maxVal + 1)).toString(); let formattedOption = randomOption;
+                 if (maxVal > 7 && typeof correctAnswer === 'string' && correctAnswer.length === 3) { formattedOption = formattedOption.padStart(3, '0'); }
+                 else if (maxVal <=7 && formattedOption.length > 1 && !isNaN(parseInt(formattedOption))) { formattedOption = parseInt(formattedOption).toString(); }
+                 options.add(formattedOption); attempts++;
+             }
+             while (options.size < numOptions) { options.add(`opt${options.size + 1}`); }
+             return Array.from(options).sort(() => Math.random() - 0.5);
+        }
+        function displayFeedback(phaseIndex, isCorrect, correctAnswer) { /* ... same ... */
+            const feedbackEl = feedbackElements[phaseIndex]; if (!feedbackEl) return;
+            feedbackEl.className = 'feedback visible';
+            if (isCorrect) {
+                feedbackEl.textContent = `Correct! ${['✨', '🎉', '🥳', '👍'][Math.floor(Math.random()*4)]}`; feedbackEl.classList.add('correct'); playSound('correct');
+            } else {
+                feedbackEl.textContent = `Not quite! The answer was ${correctAnswer} ${['🤔', '😅', '🧐'][Math.floor(Math.random()*3)]}`; feedbackEl.classList.add('incorrect'); playSound('incorrect');
+            }
+        }
+        function clearFeedback(phaseIndex) { /* ... same ... */
+             const feedbackEl = feedbackElements[phaseIndex]; if(feedbackEl) { feedbackEl.textContent = ''; feedbackEl.className = 'feedback'; }
+        }
+        function disableOptions(phaseIndex) { /* ... same ... */
+            const container = optionContainers[phaseIndex]; if(container) { container.querySelectorAll('.option-btn').forEach(btn => btn.disabled = true); }
+        }
+
+
+        // --- Phase Logic ---
+
+        // Phase 5 (Practice UGO) Quiz Logic
+        function setupPhase5Quiz() { /* ... same ... */
+             phaseRound = 0; if(phaseQuizzes[5]) phaseQuizzes[5].classList.remove('hidden'); else { console.error("Phase 5 quiz container not found"); return; } nextPhase5Round();
+        }
+        function nextPhase5Round() { /* ... same ... */
+             phaseRound++; const roundCounterEl = roundCounters[5];
+             if (phaseRound > maxRoundsPerPhase) { showPhase(6); return; } // Go to final explanation
+             if(roundCounterEl) roundCounterEl.textContent = phaseRound; clearFeedback(5);
+             const perms = generatePermissions(); const targetGroupIndex = Math.floor(Math.random() * 3);
+             const groupNames = ['User', 'Group', 'Other']; const groupClasses = ['user-color', 'group-color', 'other-color'];
+             const targetGroupName = groupNames[targetGroupIndex]; const targetGroupClass = groupClasses[targetGroupIndex];
+             const correctAnswer = perms.parts[targetGroupIndex];
+             currentQuestionData = { ...perms, answer: correctAnswer, targetGroupIndex };
+             const targetGroupEl = document.getElementById('phase5-target-group'); if (targetGroupEl) { targetGroupEl.textContent = targetGroupName; targetGroupEl.className = targetGroupClass; }
+             if (questionElements[5]) { questionElements[5].textContent = `${perms.symbolic.substring(0,3)} ${perms.symbolic.substring(3,6)} ${perms.symbolic.substring(6,9)}`; } else { console.error("Phase 5 question element not found"); return; }
+             const options = generateOptions(correctAnswer, 4, 7); const optContainer = optionContainers[5];
+              if (!optContainer) { console.error("Phase 5 options container not found"); return; }
+             optContainer.innerHTML = ''; options.forEach(opt => {
+                 const btn = document.createElement('button'); btn.classList.add('option-btn'); btn.textContent = opt; btn.dataset.value = opt;
+                 btn.onclick = () => { checkPhase5Answer(opt); }; optContainer.appendChild(btn);
+             });
+        }
+        function checkPhase5Answer(selectedValue) { /* ... same ... */
+             disableOptions(5); const correct = parseInt(selectedValue) === currentQuestionData.answer; displayFeedback(5, correct, currentQuestionData.answer); setTimeout(nextPhase5Round, 1800);
+        }
+
+         // Phase 7 (Final Timed Quiz) Logic
+         function setupPhase7Quiz() { /* ... same ... */
+             score = 0; streak = 0; timeLeft = 60; if(highScoreElement) highScoreElement.textContent = highScore; if(scoreElement) scoreElement.textContent = score; if(streakElement) streakElement.textContent = streak; if(timerElement) timerElement.textContent = timeLeft; if(restartPhase7Btn) restartPhase7Btn.classList.add('hidden'); clearFeedback(7); if(phaseQuizzes[7]) phaseQuizzes[7].classList.remove('hidden'); else { console.error("Phase 7 quiz container not found"); return; } nextPhase7Round(); clearInterval(timerInterval); timerInterval = setInterval(updateTimer, 1000);
+         }
+         function nextPhase7Round() { /* ... same ... */
+            clearFeedback(7); if (timeLeft <= 0) return; const perms = generatePermissions(); const correctAnswerStr = perms.octal.toString().padStart(3, '0'); currentQuestionData = { ...perms, answer: correctAnswerStr };
+            if (questionElements[7]) { questionElements[7].textContent = `${perms.symbolic.substring(0,3)} ${perms.symbolic.substring(3,6)} ${perms.symbolic.substring(6,9)}`; } else { console.error("Phase 7 question element not found"); return; }
+            const options = generateOptions(correctAnswerStr, 4, 777); const optContainer = optionContainers[7];
+            if (!optContainer) { console.error("Phase 7 options container not found"); return; }
+            optContainer.innerHTML = ''; options.forEach(opt => {
+                 const btn = document.createElement('button'); btn.classList.add('option-btn'); btn.textContent = opt; btn.dataset.value = opt; btn.onclick = () => { checkPhase7Answer(opt); }; optContainer.appendChild(btn);
+            });
+         }
+         function checkPhase7Answer(selectedValue) { /* ... same ... */
+            if (timeLeft <= 0) return; disableOptions(7); const correct = selectedValue === currentQuestionData.answer;
+            if (correct) { score++; streak++; displayFeedback(7, true); } else { streak = 0; displayFeedback(7, false, currentQuestionData.answer); } updateStats(); setTimeout(() => { if(timeLeft > 0) nextPhase7Round(); }, 1500);
+         }
+         function updateStats() { /* ... same logic, just ensure elements exist ... */
+            if(scoreElement) scoreElement.textContent = score;
+            if(streakElement) streakElement.textContent = streak;
+             // Check for high score *before* potentially updating it in localStorage
+             const isNewHighScore = score > parseInt(highScore); // Compare numbers
+             if (isNewHighScore && score > 0) { // Only update if score is positive
+                 highScore = score;
+                 localStorage.setItem('linuxPermsHighScoreCute3', highScore);
+                 if(highScoreElement) highScoreElement.textContent = highScore;
+             }
+         }
+         function updateTimer() { /* ... same ... */
+             timeLeft--; if(timerElement) timerElement.textContent = timeLeft; if (timeLeft <= 0) { endPhase7Quiz(); }
+         }
+
+         // MODIFIED endPhase7Quiz
+         function endPhase7Quiz() {
+             clearInterval(timerInterval);
+             timerInterval = null;
+             disableOptions(7); // Index 7
+
+             const isNewHighScore = score > parseInt(localStorage.getItem('linuxPermsHighScoreCute3') || 0) && score > 0;
+             let finalMessage = `Time's up! Final Score: ${score} 🎉`;
+
+             if (isNewHighScore) {
+                 highScore = score; // Update internal high score state
+                 localStorage.setItem('linuxPermsHighScoreCute3', highScore); // Save new high score
+                 if(highScoreElement) highScoreElement.textContent = highScore; // Update display
+                 finalMessage = `Time's up! Final Score: ${score}. New High Score! 🏆`;
+
+                 // Play celebratory music
+                 playSequence(endMusicHighScore);
+
+                 // Trigger confetti - check if confetti function exists from CDN
+                 if (typeof confetti === 'function') {
+                     confetti({
+                         particleCount: 180, // More particles!
+                         spread: 100,       // Wider spread
+                         origin: { y: 0.6 }, // Start lower down
+                         zIndex: 1001        // Ensure it's above elements
+                     });
+                     // Maybe a second burst?
+                     setTimeout(() => confetti({
+                         particleCount: 100,
+                         spread: 120,
+                         origin: { y: 0.5, x: 0.3 },
+                         angle: 60
+                     }), 300);
+                      setTimeout(() => confetti({
+                         particleCount: 100,
+                         spread: 120,
+                         origin: { y: 0.5, x: 0.7 },
+                         angle: 120
+                     }), 450);
+                 } else {
+                     console.warn("Confetti function not found. Ensure CDN script loaded.");
+                 }
+
+             } else {
+                 // Play normal end music
+                 playSequence(endMusicNormal);
+             }
+
+             const feedbackEl = feedbackElements[7];
+             if (feedbackEl) {
+                 feedbackEl.textContent = finalMessage;
+                 feedbackEl.className = 'feedback visible'; // Make it visible, no color class
+             }
+
+             if(restartPhase7Btn) restartPhase7Btn.classList.remove('hidden');
+         }
+
+        // --- Theme Toggling ---
+        function setMode(mode) { /* ... same ... */
+              if (mode === 'dark') { docElement.classList.add('dark-mode'); if(themeToggle) themeToggle.textContent = '🌙'; localStorage.setItem('theme', 'dark'); }
+              else { docElement.classList.remove('dark-mode'); if(themeToggle) themeToggle.textContent = '☀️'; localStorage.setItem('theme', 'light'); }
+        }
+        if (themeToggle) { /* ... same listener ... */
+             themeToggle.addEventListener('click', () => { initAudio(); playSound('click'); const currentMode = docElement.classList.contains('dark-mode') ? 'dark' : 'light'; setMode(currentMode === 'dark' ? 'light' : 'dark'); });
+        }
+        const savedTheme = localStorage.getItem('theme'); const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches; setMode(savedTheme === 'dark' || (!savedTheme && prefersDark) ? 'dark' : 'light');
+
+
+        // --- Event Listeners for Phase Progression ---
+        document.getElementById('goto-phase-1-btn')?.addEventListener('click', () => { playSound('click'); showPhase(1); });
+        document.getElementById('goto-phase-2-btn')?.addEventListener('click', () => { playSound('click'); showPhase(2); });
+        document.getElementById('goto-phase-3-btn')?.addEventListener('click', () => { playSound('click'); showPhase(3); });
+        document.getElementById('goto-phase-4-btn')?.addEventListener('click', () => { playSound('click'); showPhase(4); });
+        document.getElementById('start-phase5-quiz-btn')?.addEventListener('click', () => { playSound('click'); showPhase(5); setupPhase5Quiz(); });
+        // Phase 5 leads to 6 automatically
+        document.getElementById('start-phase7-quiz-btn')?.addEventListener('click', () => { playSound('click'); showPhase(7); setupPhase7Quiz(); });
+        restartPhase7Btn?.addEventListener('click', () => { playSound('click'); setupPhase7Quiz(); });
+
+        // --- Initial Load ---
+        if(highScoreElement) highScoreElement.textContent = highScore;
+        showPhase(0); // Start at Phase 0
+
+    </script>
+</body>
+</html>
