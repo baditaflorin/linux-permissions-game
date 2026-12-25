@@ -133,7 +133,7 @@ describe('Game Logic Module', () => {
         // Verify consistency
         const reconstructed = symbolicPermissionToOctal(perms.symbolic);
         expect(reconstructed).toBe(perms.octal);
-      });
+      }
     });
 
     it('should generate diverse permissions', () => {

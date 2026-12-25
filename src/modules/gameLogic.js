@@ -239,7 +239,7 @@ export function getPermissionGroup(groupIndex) {
  */
 export function checkAnswer(userAnswer, correctAnswer) {
   // Normalize both to strings for comparison
-  const normalized User = String(userAnswer).trim();
+  const normalizedUser = String(userAnswer).trim();
   const normalizedCorrect = String(correctAnswer).trim();
 
   return normalizedUser === normalizedCorrect;

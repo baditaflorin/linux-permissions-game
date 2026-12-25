@@ -16,7 +16,6 @@ import {
   checkAnswer,
   evaluateAnswer
 } from './modules/gameLogic.js';
-import confetti from 'canvas-confetti';
 import { initializeTestHarness } from './modules/testHarness.js';
 
 /**
@@ -386,6 +385,8 @@ function endPhase7Quiz() {
     audioManager.playMusic('endHighScore');
 
     // Trigger confetti
+    // (the script tag in index.html puts it on window; the public page has no build step)
+    const confetti = window.confetti;
     if (typeof confetti === 'function' && config.enableConfetti) {
       confetti({
         particleCount: 180,
