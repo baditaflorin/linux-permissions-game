@@ -5,7 +5,6 @@
 
 import { getConfig } from './config/config.js';
 import { setupGlobalErrorHandler, handleError, SAFE_ERROR_MESSAGES } from './utils/errorHandler.js';
-import { sanitizeText } from './utils/validator.js';
 import storage from './modules/storageManager.js';
 import audioManager from './modules/audioManager.js';
 import themeManager from './modules/themeManager.js';
@@ -49,7 +48,8 @@ function setText(element, text) {
   if (!element) {
     return;
   }
-  element.textContent = sanitizeText(text);
+  // textContent never reads HTML, so nothing has to be escaped (escaping showed "Time&#x27;s up!")
+  element.textContent = String(text ?? '');
 }
 
 /**
